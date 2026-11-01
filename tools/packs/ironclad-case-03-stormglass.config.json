@@ -1,0 +1,388 @@
+{
+ "id": "ironclad-case-03-stormglass",
+ "series": "ironclad",
+ "built": "2026-10-31",
+ "styleLocks": {
+  "art": "Painterly high-fantasy concept art, the endless sky of the Elemental Plane of Air, towering cliffs of cumulus cloud and distant violet storm walls, timber-and-brass sky-barges with billowing sails and rope bridges, warm gold sunlight against cold lightning blue, wind-streaked atmosphere, cinematic composition, highly detailed environment, 16:9 aspect ratio.",
+  "map": "Top-down orthographic fantasy battle map for a virtual tabletop, hand-painted digital illustration, lush and intricately detailed, saturated jewel-tone palette with deep contrasting shadows, dramatic glowing light sources casting colored pools of light, rich textures on stone, timber, moss and water, crisp readable shapes that stay clear under tokens, flat overhead view with no perspective tilt, medieval fantasy setting.",
+  "token": "Painterly high-fantasy token portrait for a virtual tabletop, sky palette: warm gold sunlight, cold lightning-blue rim light, wind-streaked air. Head and shoulders (or the creature's head and upper body) centred and facing the viewer, the whole subject inside a central circle with a little margin, plain soft cloudy background, square 1:1 image, no border, no ring, no text, no watermark."
+ },
+ "clockContainers": {
+  "dawnclock": "dawn",
+  "clocks": "veiled,freed"
+ },
+ "clocks": [
+  {
+   "key": "dawn",
+   "name": "Until the Maelstrom",
+   "size": 8,
+   "start": 0,
+   "visible": true,
+   "goal": "One segment per hour. At 8, the stormglass shatters in the storm.",
+   "steps": {
+    "2": "The crack sings: the Gilded Gale lists; passengers start asking questions.",
+    "4": "Ostrander moves: the Windmarshal raids the Kestrel if the party hasn't; the bribe comes now if it hasn't.",
+    "6": "The storm wall. The stormglass cracks loudly; Ostrander heads for her skiff. Go to Scene 5.",
+    "7": "The crack spreads. Scene 5 starts with one fewer round.",
+    "8": "The glass shatters. Captain Quill holds the ship on sail for 3 rounds; then it falls."
+   }
+  },
+  {
+   "key": "veiled",
+   "name": "The Veiled Council (Treya Hearth)",
+   "size": 6,
+   "start": 1,
+   "visible": false,
+   "goal": "Protect the Council’s investments, and find out who cost them"
+  },
+  {
+   "key": "freed",
+   "name": "The Freed Winds",
+   "size": 6,
+   "start": 0,
+   "visible": false,
+   "goal": "The winds remember who bound them, and who set them free"
+  }
+ ],
+ "actors": {
+  "windmarshal": {
+   "base": "gladiator",
+   "name": "Windmarshal Garrick Holt",
+   "set": {
+    "hp": {
+     "max": 150,
+     "formula": "veteran of the Wardens"
+    }
+   },
+   "notes": "<p>Believes Tamsin killed Larkspur because Ostrander told him so. Fights to disarm and shove until someone draws Warden blood. <b>Turn him:</b> an action showing proof (cipher, frost in the duct, Marsh, Tamsin) and a DC 15 Persuasion check, advantage with a physical item or for Vali speaking soldier to soldier. On a success he calls off his Wardens and fights beside the party (set him friendly).</p>",
+   "token": "Windmarshal Garrick Holt: a big, broad human soldier in his fifties with a weathered face, close-cropped grey hair and a scar through one eyebrow, a sky-blue tabard over mail, a griffon-feather badge on his chest. Steady, loyal and troubled."
+  },
+  "gale-warden": {
+   "base": "warrior-veteran",
+   "name": "Gale Warden",
+   "notes": "<p>The Compact’s sky-guards. They fight to grab Tamsin, seize the release keys and smash the binding, not to kill Ironclad’s Detectives, until someone draws Warden blood. A Warden shoved off a deck snaps a feather charm and drifts away, out of the fight. Each carries a skyhook.</p>",
+   "token": "A Gale Warden: a human sky-guard in a sky-blue tabard over mail, a winged half-helm, a greatsword over one shoulder and a coiled silk grapnel line at the belt, gold clouds behind. Disciplined and wind-burned."
+  },
+  "warden-griffon": {
+   "base": "griffon",
+   "name": "Warden’s Griffon",
+   "notes": "<p>A harnessed war mount. Two carry riding Wardens in Cut Loose. A griffon that grapples Tamsin flies her to the flagship’s stern on its next turn. Riderless, it wheels away screaming after two rounds.</p>",
+   "token": "A war griffon in riding harness: a golden eagle's head and wings and a tawny lion's body, a brass-studded saddle and reins, beak open in a scream. Fierce and magnificent."
+  },
+  "wisp": {
+   "base": "air-elemental",
+   "name": "Wisp, Maddened",
+   "notes": "<p>The Kestrel’s little bound wind, torn out of her cracked glass in round 3 of Cut Loose. Terrified, not cruel: attacks the nearest creature each turn, Warden or Detective. Creatures flung off the deck are falling. At half HP or less, Boon and Tamsin together (one action each, same turn) can coax her back into the glass, which stops the barge sinking.</p>",
+   "token": "Wisp, a small maddened air elemental: a frantic whirl of pale cloud and silver light torn loose from a cracked blue crystal, a wide-eyed childlike face half-formed in the swirl, shards of glass spinning in the wind around it. Frightened and wild."
+  },
+  "tamsin": {
+   "base": "scout",
+   "name": "Tamsin Reed",
+   "notes": "<p>Larkspur’s apprentice windwright. Starts 20 ft up the Kestrel’s crane boom with a crossbow. Knows the true name Aelwen and where the release keys are. Protect her: the Wardens try to grapple her onto a griffon.</p>",
+   "token": "Tamsin Reed: a young woman of about twenty with brown hair tied back with copper wire, soot on her cheeks and red-rimmed eyes, a windwright's leather apron full of tiny tools and brass keys, a light crossbow. Grieving, brave and stubborn."
+  },
+  "wind-valet": {
+   "base": "invisible-stalker",
+   "name": "Wind-Valet",
+   "notes": "<p>Ostrander’s invisible servants, bound to her by the master key. In the storm-heart they fight close to the cracked stormglass: any area effect within 10 ft of it ticks the case clock +1. Flour (a burst sack outlines them for a turn), footprints in the frost and jangling chimes give them away. If someone used Aelwen’s name earlier, she makes one visible each round on initiative 10.</p>",
+   "token": "A wind-valet, an invisible stalker shown as a barely visible shape of rippling air and frost, the faint outline of a tall featureless figure in a servant's high collar picked out by swirling flour and ice crystals. Silent and menacing."
+  },
+  "ostrander": {
+   "base": "mage",
+   "name": "Dame Sabeline Ostrander, Binder",
+   "set": {
+    "hp": {
+     "max": 120,
+     "formula": "the Compact's chairwoman"
+    },
+    "cr": 9,
+    "crText": "9",
+    "xp": 5000,
+    "pb": 4,
+    "spellDC": 15,
+    "spells": [
+     "Misty Step",
+     "Counterspell",
+     "Shield",
+     "Detect Magic",
+     "Light",
+     "Mage Armor",
+     "Mage Hand",
+     "Prestidigitation",
+     "Lightning Bolt",
+     "Invisibility",
+     "Cone of Cold",
+     "Fly"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The mage makes three Arcane Burst attacks.</p>"
+     },
+     {
+      "name": "Arcane Burst",
+      "text": "<p><em>Melee or Ranged Attack Roll:</em> +6, reach 5 ft. or range 120 ft. <em>Hit:</em> 16 (3d8 + 3) Force damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 6,
+         "kind": "melee",
+         "spell": false,
+         "reach": 5,
+         "range": [
+          120,
+          null
+         ]
+        },
+        "damage": [
+         {
+          "n": 3,
+          "d": 8,
+          "b": 3,
+          "type": "force",
+          "types": [
+           "force"
+          ],
+          "f": "3d8 + 3"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Spellcasting",
+      "text": "<p>Ostrander casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 15):</p><p><strong>At Will:</strong> <em>Detect Magic</em>, <em>Light</em>, <em>Mage Armor</em> (included in AC), <em>Mage Hand</em>, <em>Prestidigitation</em></p><p><strong>2/Day Each:</strong> <em>Lightning Bolt</em> (level 4 version), <em>Invisibility</em></p><p><strong>1/Day Each:</strong> <em>Cone of Cold</em>, <em>Fly</em></p>"
+     }
+    ]
+   },
+   "add": {
+    "traits": [
+     {
+      "name": "The Master Key",
+      "text": "<p>Ostrander’s spellcasting focus is the Compact’s master key, worn on a chatelaine. Disarming Attack takes it (Strength save), as does a grapple followed by an action, or a DC 18 Dexterity (Sleight of Hand) check. Whoever holds the key stops Aelwen’s attacks.</p>"
+     },
+     {
+      "name": "Escape",
+      "text": "<p>At 60 HP or fewer, Ostrander casts <em>Fly</em> and makes for the <em>Silver Swift</em>. She yields at 20 HP if she can’t reach it.</p>"
+     }
+    ],
+    "bonus": [
+     {
+      "name": "Command the Heart",
+      "text": "<p>While holding the master key, Ostrander commands Aelwen to make one Thunderous Slam attack against a creature Ostrander can see.</p>"
+     }
+    ]
+   },
+   "notes": "<p>Mage reskin (CR ~9). Fights near the <em>Silver Swift</em>’s gangplank, out of Aelwen’s 30-ft tether if she can. Taking the key ends her hold over Aelwen. She doesn’t have to die: she yields at 20 HP if cornered.</p>",
+   "token": "Dame Sabeline Ostrander: an elegant silver-haired woman in her fifties, hair braided with tiny silver wind chimes, a high-collared storm-grey silk gown, a long brass key with a glowing crystal bow raised in one gloved hand, cold pale eyes and a gracious smile. Wealthy and ruthless."
+  },
+  "aelwen": {
+   "base": "air-elemental",
+   "name": "Aelwen, Commanded",
+   "set": {
+    "size": "Huge",
+    "squares": 3,
+    "hp": {
+     "max": 180,
+     "formula": "bound forty years"
+    },
+    "cr": 8,
+    "crText": "8",
+    "xp": 3900
+   },
+   "add": {
+    "traits": [
+     {
+      "name": "Tethered",
+      "text": "<p>A cord of white light binds Aelwen to the stormglass below. She can’t move more than 30 feet from the hole torn in the deck.</p>"
+     },
+     {
+      "name": "Bound to the Key",
+      "text": "<p>Aelwen attacks only creatures the master key’s holder commands her to, and anyone who damages her. When someone other than Ostrander holds the key, she stops attacking and waits.</p>"
+     },
+     {
+      "name": "Weeping",
+      "text": "<p>A creature that ends its turn within 10 feet of Aelwen and has heard her true name makes a DC 13 Wisdom saving throw or has the Frightened condition (of the key-holder) until the end of its next turn.</p>"
+     },
+     {
+      "name": "Can’t Be Killed",
+      "text": "<p>At 0 HP Aelwen disperses into the storm and the binding with her: the ship begins to fall.</p>"
+     }
+    ]
+   },
+   "notes": "<p>Not the villain. <b>Rebind:</b> with the master key, three actions at DC 16 tinker’s tools (Boon). <b>Release:</b> a release key pushed into her wind (DC 15 Athletics or Acrobatics, 2d8 bludgeoning on a failure) while someone speaks “Aelwen”, then DC 15 Persuasion to ask her to carry the ship (advantage for Larkspur’s promise or using her name in Scene 4; automatic with both).</p>",
+   "token": "Aelwen, a great bound air elemental: a towering shape of pale cloud, frost and blue lightning with a long sorrowful face whose eyes are holes into bright sky, a cord of white light trailing from her chest, tears of mist streaming away in the wind. Grieving, vast and gentle."
+  }
+ },
+ "encounters": [
+  {
+   "key": "cut-loose",
+   "name": "Cut Loose",
+   "section": "s3",
+   "scene": "map-the-kestrel-and-the-bridges",
+   "xp": 8700,
+   "difficulty": "Low–Moderate",
+   "anchor": "#s3 .enc",
+   "groups": [
+    {
+     "label": "Across the bridges",
+     "foes": [
+      {
+       "actor": "windmarshal",
+       "count": 1
+      },
+      {
+       "actor": "gale-warden",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "label": "Out of the sun",
+     "foes": [
+      {
+       "actor": "gale-warden",
+       "count": 2,
+       "name": "Gale Warden (rider)"
+      },
+      {
+       "actor": "warden-griffon",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "label": "Round 3: Wisp breaks loose",
+     "foes": [
+      {
+       "actor": "wisp",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "label": "Tamsin (protect her)",
+     "foes": [
+      {
+       "actor": "tamsin",
+       "count": 1,
+       "disposition": "friendly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "the-unseen",
+   "name": "The Unseen",
+   "section": "s4",
+   "scene": "map-the-storm-heart-chamber",
+   "xp": 6900,
+   "difficulty": "Low+ (optional)",
+   "anchor": "#e2 .enc",
+   "groups": [
+    {
+     "label": "Ostrander’s wind-valets",
+     "foes": [
+      {
+       "actor": "wind-valet",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "through-the-maelstrom",
+   "name": "Through the Maelstrom",
+   "section": "s5",
+   "scene": "map-the-gilded-gale-s-deck-in-the-maelstrom",
+   "xp": 11000,
+   "difficulty": "High",
+   "anchor": "#s5 .lock",
+   "groups": [
+    {
+     "label": "At the gangplank",
+     "foes": [
+      {
+       "actor": "ostrander",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "label": "The heart, commanded",
+     "foes": [
+      {
+       "actor": "aelwen",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "label": "Her guards (if the Windmarshal wasn’t turned)",
+     "foes": [
+      {
+       "actor": "gale-warden",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "label": "Or her wind-valets (if he was turned, and The Unseen wasn’t fought)",
+     "foes": [
+      {
+       "actor": "wind-valet",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "label": "The Windmarshal (ally, if turned)",
+     "foes": [
+      {
+       "actor": "windmarshal",
+       "count": 1,
+       "disposition": "friendly"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "items": {
+  "Windwright's Feather Charm": {
+   "auto": {
+    "castSpell": "feather-fall",
+    "note": "Reaction when you fall. One use."
+   }
+  },
+  "Stormglass Splinter": {
+   "charges": 1,
+   "auto": {
+    "castSpell": "gust-of-wind",
+    "note": "Once per day; recharges at dawn. Side effect: your voice echoes for an hour."
+   }
+  },
+  "Gale Warden's Skyhook": {
+   "qty": 2
+  },
+  "Bottled Breeze": {
+   "auto": {
+    "castSpell": "gust-of-wind",
+    "note": "Or, as a reaction: every falling creature you choose within 30 ft gets feather fall. One use."
+   }
+  }
+ },
+ "sceneOverrides": {
+  "art-the-flotilla-and-the-grand-deck": {
+   "music": "m-the-gilded-gale"
+  },
+  "map-the-gilded-gale-s-deck-in-the-maelstrom": {
+   "combatMusic": "m-through-the-maelstrom"
+  }
+ }
+}
