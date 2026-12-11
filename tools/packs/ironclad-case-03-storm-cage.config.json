@@ -1,0 +1,1477 @@
+{
+ "id": "ironclad-case-03-storm-cage",
+ "title": "The Storm-Cage of Red-Silk Ridge",
+ "series": "ironclad",
+ "built": "2026-12-10",
+ "styleLocks": {
+  "art": "Painterly fantasy concept art, storm-lashed coastal volcanic ridge under bruising indigo thunderheads, wet black basalt and billowing crimson silk lit by stark electric-blue lightning and warm amber lanterns, drifting sea-spray and dramatic atmospheric haze, cinematic composition, highly detailed environment, 16:9 aspect ratio.",
+  "map": "Top-down orthographic fantasy battle map for a virtual tabletop, hand-painted digital illustration, lush and intricately detailed, saturated jewel-tone palette with deep contrasting shadows, dramatic glowing light sources casting colored pools of light, rich textures on stone, timber, moss and water, crisp readable shapes that stay clear under tokens, flat overhead view with no perspective tilt, medieval fantasy setting.",
+  "token": "Painterly fantasy token portrait for a virtual tabletop, storm palette: cold electric-blue rim light with warm amber lantern bounce, rain and sea-spray in the air. Head and shoulders (or the creature's head and upper body) centred and facing the viewer, the whole subject inside a central circle with a little margin, plain dark stormy background, square 1:1 image, no border, no ring, no text, no watermark."
+ },
+ "clockContainers": {
+  "clocks": "torches,overload,cannon",
+  "torchclock": "torches",
+  "barnclock": "overload",
+  "cannonclock": "cannon"
+ },
+ "clocks": [
+  {
+   "key": "torches",
+   "name": "Korr's Torches",
+   "size": 3,
+   "start": 0,
+   "visible": true,
+   "goal": "One segment per pocket the party finishes in Scene 3. When it fills, the barn goes up.",
+   "steps": {
+    "1": "Oily smoke starts to curl out of the Silk Barn's roof vents.",
+    "2": "Crossbow fire and the howl of summoned wind from the barn; riggers at the dorm windows start shouting.",
+    "3": "The whump. Go to Scene 4; the barn's Overload starts at 1."
+   }
+  },
+  {
+   "key": "overload",
+   "name": "Silk Barn Overload",
+   "size": 4,
+   "start": 0,
+   "visible": true,
+   "goal": "+1 each time a Static Dust Cloud detonates. At 4, the barn collapses and the cliff above Salt-Step cracks.",
+   "steps": {
+    "1": "Capacitor needles slam into the red; the planks hum and hair stands on end.",
+    "2": "Two glass battery jars shatter; stray blue arcs dance along the catwalks.",
+    "3": "The bamboo joists groan; dust pours from the rafters.",
+    "4": "Partial collapse: DC 17 Dex save, 8d6 thunder/bludgeoning, and the sea-cliff shelf above Salt-Step cracks."
+   }
+  },
+  {
+   "key": "cannon",
+   "name": "Discharge Cannon",
+   "size": 4,
+   "start": 0,
+   "visible": true,
+   "goal": "+1 on initiative 20 each round. At 4 it fires, unless it's delayed, grounded, refracted or shut down.",
+   "steps": {
+    "1": "Charging: 2d6 thunder to anyone within 10 ft of the muzzle.",
+    "2": "Overload Sweep: a 15-by-60-ft arc, DC 16 Dex, 5d8 lightning.",
+    "3": "Critical Hum: pebbles float; the Feather-Ring groans. It fires next round.",
+    "4": "Full Discharge: half the Feather-Ring shatters and a 10d8 thunder/lightning backlash rakes the summit."
+   }
+  }
+ ],
+ "actors": {
+  "voltaic-enforcer": {
+   "base": "shield-guardian",
+   "name": "Voltaic Enforcer",
+   "set": {
+    "immune": [
+     "Lightning",
+     "Poison"
+    ],
+    "traits": [
+     {
+      "name": "Regeneration",
+      "text": "<p>The shield guardian regains  Hit Points at the start of each of its turns if it has at least 1 Hit Point.</p>",
+      "auto": [
+       {
+        "type": "heal",
+        "name": "",
+        "time": "special",
+        "trigger": "starts its turn with at least 1 Hit Point",
+        "heal": {
+         "n": 0,
+         "d": 0,
+         "b": 10,
+         "f": "10"
+        }
+       }
+      ]
+     },
+     {
+      "name": "Electrified Iron Chassis",
+      "text": "<p>Bare cold iron and copper, live with tethered current. A creature that touches the Enforcer or ends a grapple against it takes 2d6 lightning damage. (Orek: it's bare metal. Fight it at reach, or from the bamboo.)</p>"
+     }
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The Enforcer makes two Chain Slam attacks.</p>"
+     },
+     {
+      "name": "Chain Slam",
+      "text": "<p><em>Melee Attack Roll:</em> +7, reach 10 ft. <em>Hit:</em> 11 (2d6 + 4) Bludgeoning damage plus 7 (2d6) Force damage plus 7 (2d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "melee",
+         "spell": false,
+         "reach": 10
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 6,
+          "b": 4,
+          "type": "bludgeoning",
+          "types": [
+           "bludgeoning"
+          ],
+          "f": "2d6 + 4"
+         },
+         {
+          "n": 2,
+          "d": 6,
+          "b": 0,
+          "type": "force",
+          "types": [
+           "force"
+          ],
+          "f": "2d6"
+         },
+         {
+          "n": 2,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "2d6"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "reactions": []
+   },
+   "notes": "<p>Blocks anyone heading for a grounding switch or the mast. Immune to lightning, so the Winch-Brake Snap only hurts the Wisps and Wardens. Regeneration still works: it needs dropping, not wearing down.</p>",
+   "token": "The Voltaic Enforcer: a hulking ten-foot construct of riveted cold iron and salt-green copper with a faceless slotted bronze helm, dragging crackling blue electrified anchor-chains through dark rain."
+  },
+  "tether-wisp": {
+   "base": "air-elemental",
+   "name": "Tether-Wisp",
+   "set": {
+    "immune": [
+     "Lightning",
+     "Poison",
+     "Thunder"
+    ],
+    "resist": [
+     "Bludgeoning",
+     "Piercing",
+     "Slashing"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The air elemental makes two Thunderous Slam attacks.</p>"
+     },
+     {
+      "name": "Thunderous Slam",
+      "text": "<p><em>Melee Attack Roll:</em> +8, reach 10 ft. <em>Hit:</em> 14 (2d8 + 5) Thunder damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 8,
+         "kind": "melee",
+         "spell": false,
+         "reach": 10
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 8,
+          "b": 5,
+          "type": "thunder",
+          "types": [
+           "thunder"
+          ],
+          "f": "2d8 + 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Whirlwind (Recharge 4–6)",
+      "uses": 1,
+      "text": "<p><em>Strength Saving Throw:</em> DC 13, each Medium or smaller creature in the elemental's space.</p><p><em>Failure:</em> 12 (2d10 + 1) Bludgeoning damage plus 12 (2d10 + 1) Lightning damage, and the target is pushed up to 20 feet straight away from the elemental and has the Prone condition.</p><p><em>Success:</em> Half damage only.</p>",
+      "auto": [
+       {
+        "type": "save",
+        "name": "Save",
+        "time": "action",
+        "save": {
+         "abil": [
+          "str"
+         ],
+         "dc": 13
+        },
+        "onSave": "half",
+        "damage": [
+         {
+          "n": 2,
+          "d": 10,
+          "b": 1,
+          "type": "bludgeoning",
+          "types": [
+           "bludgeoning"
+          ],
+          "f": "2d10 + 1"
+         },
+         {
+          "n": 2,
+          "d": 10,
+          "b": 1,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "2d10 + 1"
+         }
+        ],
+        "applies": [
+         "prone"
+        ]
+       }
+      ]
+     }
+    ],
+    "bonus": [
+     {
+      "name": "Cable-Slide",
+      "text": "<p>While within 5 feet of a taut kite-cable, the elemental teleports up to 30 feet to an unoccupied space within 5 feet of any kite-cable.</p>"
+     }
+    ]
+   },
+   "notes": "<p>Harasses Boon's cannon and the back line, sliding cable to cable. A Wisp hit by the Winch-Brake Snap is stunned until the end of its next turn.</p>",
+   "token": "A Tether-Wisp: a swirling humanoid vortex of dark storm-wind braided with jagged arcs of electric-blue lightning and stray fluttering ribbons of torn crimson silk."
+  },
+  "consortium-warden": {
+   "base": "gladiator",
+   "name": "Consortium Warden",
+   "set": {
+    "hp": {
+     "max": 95,
+     "formula": "bruised by the monks"
+    },
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The Warden makes three attacks, using Shock-Spear or Insulated Heavy Crossbow in any combination. It can replace one attack with a use of Shield Bash.</p>"
+     },
+     {
+      "name": "Shield Bash",
+      "text": "<p><em>Strength Saving Throw:</em> DC 15, one creature within 5 ft. that the gladiator can see.</p><p><em>Failure:</em> 9 (2d4 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition.</p>",
+      "auto": [
+       {
+        "type": "save",
+        "name": "Save",
+        "time": "action",
+        "save": {
+         "abil": [
+          "str"
+         ],
+         "dc": 15
+        },
+        "onSave": "none",
+        "damage": [
+         {
+          "n": 2,
+          "d": 4,
+          "b": 4,
+          "type": "bludgeoning",
+          "f": "2d4 + 4",
+          "types": [
+           "bludgeoning"
+          ]
+         }
+        ],
+        "applies": [
+         "prone"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Shock-Spear",
+      "text": "<p><em>Melee or Ranged Attack Roll:</em> +7, reach 5 ft. or range 20/60 ft. <em>Hit:</em> 11 (2d6 + 4) Piercing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "melee",
+         "spell": false,
+         "reach": 5,
+         "range": [
+          20,
+          60
+         ]
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 6,
+          "b": 4,
+          "type": "piercing",
+          "types": [
+           "piercing"
+          ],
+          "f": "2d6 + 4"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Insulated Heavy Crossbow",
+      "text": "<p><em>Ranged Attack Roll:</em> +7, range 100/400 ft. <em>Hit:</em> 9 (1d10 + 4) Piercing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "ranged",
+         "spell": false,
+         "range": [
+          100,
+          400
+         ]
+        },
+        "damage": [
+         {
+          "n": 1,
+          "d": 10,
+          "b": 4,
+          "type": "piercing",
+          "types": [
+           "piercing"
+          ],
+          "f": "1d10 + 4"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "notes": "<p>Hold cover behind the basalt anchor-blocks. <b>Surrender</b> the moment the Enforcer drops and one Warden falls.</p>",
+   "token": "A Consortium Warden: a rain-drenched human mercenary in heavy waxed leather over iron mail, gripping a copper-coiled heavy crossbow beneath a storm-hood."
+  },
+  "batos-acolyte": {
+   "base": "priest",
+   "name": "Batos Acolyte",
+   "notes": "<p>Wildcards, pinned behind a ballast-block on the north flank. Suspicious of mainlanders until a PC shouts a truce, heals them, or goes for the riggers: then they turn their Radiant Flame on the Consortium (as wind-driven light) and heal whoever is saving the teenagers. Their XP doesn't count unless the party fights them.</p>",
+   "token": "A Batos acolyte: a young storm-monk in rain-soaked grey robes weighted with smooth river stones, a white feather tied in braided hair, holding a smooth river-stone staff. Wary and brave."
+  },
+  "rigger": {
+   "base": "commoner",
+   "name": "Rigger",
+   "notes": "<p>Milo and Sera, two soaked teenagers in the jammed pulley-basket 30 ft up the East Relay Mast. Bronze penal collars. They can't climb down on their own once the mast leans past 30°.</p>",
+   "token": "A teenage rigger: a soaked, frightened young islander in a frayed canvas tunic and rope harness, a salt-green bronze collar clamped around the throat, rope-raw hands. Clinging on."
+  },
+  "patrol-leader": {
+   "base": "gladiator",
+   "name": "Consortium Patrol Leader",
+   "notes": "<p>Wants to reach the summit alarm horn. Two or three rounds; if the horn sounds, Hale knows they're coming (start Scene 5's cannon sequence at 1).</p>",
+   "token": "A Consortium patrol leader: a hard-faced human sergeant in waxed leather over iron mail, an alarm horn on a strap across the chest, a copper-banded spear crackling at the tip.",
+   "set": {
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The patrol leader makes three attacks, using Shock-Spear or Insulated Heavy Crossbow in any combination. It can replace one attack with a use of Shield Bash.</p>"
+     },
+     {
+      "name": "Shield Bash",
+      "text": "<p><em>Strength Saving Throw:</em> DC 15, one creature within 5 ft. that the gladiator can see.</p><p><em>Failure:</em> 9 (2d4 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition.</p>",
+      "auto": [
+       {
+        "type": "save",
+        "name": "Save",
+        "time": "action",
+        "save": {
+         "abil": [
+          "str"
+         ],
+         "dc": 15
+        },
+        "onSave": "none",
+        "damage": [
+         {
+          "n": 2,
+          "d": 4,
+          "b": 4,
+          "type": "bludgeoning",
+          "f": "2d4 + 4",
+          "types": [
+           "bludgeoning"
+          ]
+         }
+        ],
+        "applies": [
+         "prone"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Shock-Spear",
+      "text": "<p><em>Melee or Ranged Attack Roll:</em> +7, reach 5 ft. or range 20/60 ft. <em>Hit:</em> 11 (2d6 + 4) Piercing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "melee",
+         "spell": false,
+         "reach": 5,
+         "range": [
+          20,
+          60
+         ]
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 6,
+          "b": 4,
+          "type": "piercing",
+          "types": [
+           "piercing"
+          ],
+          "f": "2d6 + 4"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Insulated Heavy Crossbow",
+      "text": "<p><em>Ranged Attack Roll:</em> +7, range 100/400 ft. <em>Hit:</em> 9 (1d10 + 4) Piercing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "ranged",
+         "spell": false,
+         "range": [
+          100,
+          400
+         ]
+        },
+        "damage": [
+         {
+          "n": 1,
+          "d": 10,
+          "b": 4,
+          "type": "piercing",
+          "types": [
+           "piercing"
+          ],
+          "f": "1d10 + 4"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "consortium-heavy-warden": {
+   "base": "knight",
+   "name": "Consortium Heavy Warden",
+   "notes": "<p>Voss's crossbowmen, firing from the south catwalk through the silk. Turn with Voss if she's turned.</p>",
+   "token": "A Consortium heavy warden: a grim armoured guard in a cold-iron breastplate and rubberised gloves, levelling an insulated steel crossbow through drifting smoke.",
+   "set": {
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The knight  makes two attacks, using Greatsword or Heavy Crossbow in any combination.</p>"
+     },
+     {
+      "name": "Shock-Sword",
+      "text": "<p><em>Melee Attack Roll:</em> +5, reach 5 ft. <em>Hit:</em> 10 (2d6 + 3) Slashing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 5,
+         "kind": "melee",
+         "spell": false
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 6,
+          "b": 3,
+          "type": "slashing",
+          "types": [
+           "slashing"
+          ],
+          "f": "2d6 + 3"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Insulated Heavy Crossbow",
+      "text": "<p><em>Ranged Attack Roll:</em> +2, range 100/400 ft. <em>Hit:</em> 11 (2d10) Piercing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 2,
+         "kind": "ranged",
+         "spell": false,
+         "range": [
+          100,
+          400
+         ]
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 10,
+          "b": 0,
+          "type": "piercing",
+          "types": [
+           "piercing"
+          ],
+          "f": "2d10"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shock-trooper": {
+   "base": "knight",
+   "name": "Shock-Trooper",
+   "notes": "<p>Checkpoint guards on the terrace stairs. They fight in pairs and fall back toward the alarm horn.</p>",
+   "token": "A Consortium shock-trooper: a heavy-set guard in a cold-iron breastplate and storm-cloak, a copper-wired sword sparking blue in the rain.",
+   "set": {
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The knight  makes two attacks, using Greatsword or Heavy Crossbow in any combination.</p>"
+     },
+     {
+      "name": "Shock-Sword",
+      "text": "<p><em>Melee Attack Roll:</em> +5, reach 5 ft. <em>Hit:</em> 10 (2d6 + 3) Slashing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 5,
+         "kind": "melee",
+         "spell": false
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 6,
+          "b": 3,
+          "type": "slashing",
+          "types": [
+           "slashing"
+          ],
+          "f": "2d6 + 3"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Insulated Heavy Crossbow",
+      "text": "<p><em>Ranged Attack Roll:</em> +2, range 100/400 ft. <em>Hit:</em> 11 (2d10) Piercing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 2,
+         "kind": "ranged",
+         "spell": false,
+         "range": [
+          100,
+          400
+         ]
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 10,
+          "b": 0,
+          "type": "piercing",
+          "types": [
+           "piercing"
+          ],
+          "f": "2d10"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "brother-korr": {
+   "base": "mage",
+   "name": "Brother Korr",
+   "set": {
+    "spellDC": 14,
+    "spells": [
+     "Misty Step",
+     "Counterspell",
+     "Shield",
+     "Light",
+     "Mage Armor",
+     "Mage Hand",
+     "Prestidigitation",
+     "Scorching Ray",
+     "Shatter",
+     "Gust of Wind",
+     "Fireball"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The mage makes three Arcane Burst attacks.</p>"
+     },
+     {
+      "name": "Arcane Burst",
+      "text": "<p><em>Melee or Ranged Attack Roll:</em> +6, reach 5 ft. or range 120 ft. <em>Hit:</em> 16 (3d8 + 3) Force damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 6,
+         "kind": "melee",
+         "spell": false,
+         "reach": 5,
+         "range": [
+          120,
+          null
+         ]
+        },
+        "damage": [
+         {
+          "n": 3,
+          "d": 8,
+          "b": 3,
+          "type": "force",
+          "types": [
+           "force"
+          ],
+          "f": "3d8 + 3"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Spellcasting",
+      "text": "<p>Korr casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 14):</p><p><strong>At Will:</strong> <em>Light</em>, <em>Mage Armor</em> (included in AC), <em>Mage Hand</em>, <em>Prestidigitation</em></p><p><strong>2/Day Each:</strong> <em>Scorching Ray</em> (thrown pitch-fire), <em>Shatter</em>, <em>Gust of Wind</em></p><p><strong>1/Day:</strong> <em>Fireball</em> (level 4 version), only if he's pushed and reckless</p>"
+     }
+    ],
+    "traits": [
+     {
+      "name": "Pitch-Flasks",
+      "text": "<p>Korr's fire is real fire: any fire damage he deals inside a Static Dust Cloud detonates it (see the Barn Overload).</p>"
+     }
+    ]
+   },
+   "notes": "<p>Talk him down: an action and a DC 16 Persuasion or Intimidation check, with advantage if Vali invokes Abbot Veylan or points at Salt-Step below. On a success he drops the flask, calls off his zealots and helps smother the fire (set him neutral).</p>",
+   "token": "Brother Korr: a wild-eyed, weathered storm-monk in rain-soaked grey robes weighted with river stones, pale lightning-branched scars up both forearms, brandishing a blazing pitch-flask."
+  },
+  "gale-zealot": {
+   "base": "gladiator",
+   "name": "Gale-Zealot",
+   "set": {
+    "hp": {
+     "max": 85,
+     "formula": "zealot"
+    },
+    "ac": 14,
+    "speed": "40 ft.",
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The zealot makes three Blazing Staff attacks.</p>"
+     },
+     {
+      "name": "Blazing Staff",
+      "text": "<p><em>Melee Attack Roll:</em> +7, reach 5 ft. <em>Hit:</em> 8 (1d8 + 4) Bludgeoning damage plus 3 (1d6) Fire damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "melee",
+         "spell": false
+        },
+        "damage": [
+         {
+          "n": 1,
+          "d": 8,
+          "b": 4,
+          "type": "bludgeoning",
+          "types": [
+           "bludgeoning"
+          ],
+          "f": "1d8 + 4"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "fire",
+          "types": [
+           "fire"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "notes": "<p>Korr's torch-bearers. Every hit with a Blazing Staff inside a Static Dust Cloud detonates it. They stand down if Korr does.</p>",
+   "token": "A Gale-Zealot: an agile barefoot storm-monk wrapped in wind-whipped grey linen, swinging an oil-soaked wooden quarterstaff trailing sparks and orange flame."
+  },
+  "sergeant-orla-voss": {
+   "base": "gladiator",
+   "name": "Sergeant Orla Voss",
+   "notes": "<p>Turn her: an action and a DC 15 Persuasion or Intimidation check, <b>DC 11</b> if Vali cites Hale locking the crew-lift (Scene 3, Pocket C). On a success she and her surviving Wardens switch sides (set them friendly) to douse fires and fight the Arc.</p>",
+   "token": "Sergeant Orla Voss: a scarred, square-jawed mercenary captain in cold-iron brigandine with damp close-cropped hair and scarred knuckle-dusters, gripping an electrified halberd with grim pragmatism.",
+   "set": {
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>Voss makes three Shock-Halberd attacks.</p>"
+     },
+     {
+      "name": "Shock-Halberd",
+      "text": "<p><em>Melee Attack Roll:</em> +7, reach 10 ft. <em>Hit:</em> 9 (1d10 + 4) Slashing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 7,
+         "kind": "melee",
+         "spell": false,
+         "reach": 10
+        },
+        "damage": [
+         {
+          "n": 1,
+          "d": 10,
+          "b": 4,
+          "type": "slashing",
+          "types": [
+           "slashing"
+          ],
+          "f": "1d10 + 4"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "loose-arc": {
+   "base": "air-elemental",
+   "name": "Loose Capacitor Arc",
+   "set": {
+    "immune": [
+     "Lightning",
+     "Poison",
+     "Thunder"
+    ],
+    "resist": [
+     "Bludgeoning",
+     "Piercing",
+     "Slashing"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The Arc makes two Arc Lash attacks.</p>"
+     },
+     {
+      "name": "Whirlwind (Recharge 4–6)",
+      "text": "<p><em>Strength Saving Throw:</em> DC 13, each Medium or smaller creature in the air elemental's space.</p><p><em>Failure:</em> 24 (4d10 + 2) Thunder damage, and the target is pushed up to 20 feet straight away from the air elemental and has the Prone condition.</p><p><em>Success:</em> Half damage only.</p>",
+      "auto": [
+       {
+        "type": "save",
+        "name": "Save",
+        "time": "action",
+        "save": {
+         "abil": [
+          "str"
+         ],
+         "dc": 13
+        },
+        "onSave": "half",
+        "damage": [
+         {
+          "n": 4,
+          "d": 10,
+          "b": 2,
+          "type": "thunder",
+          "f": "4d10 + 2",
+          "types": [
+           "thunder"
+          ]
+         }
+        ],
+        "applies": [
+         "prone"
+        ]
+       }
+      ],
+      "uses": 1
+     },
+     {
+      "name": "Arc Lash",
+      "text": "<p><em>Melee Attack Roll:</em> +8, reach 10 ft. <em>Hit:</em> 14 (2d8 + 5) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 8,
+         "kind": "melee",
+         "spell": false,
+         "reach": 10
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 8,
+          "b": 5,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "2d8 + 5"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "traits": [
+     {
+      "name": "Air Form",
+      "text": "<p>The air elemental can enter a creature's space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so.</p>"
+     },
+     {
+      "name": "Drawn to Metal and Magic",
+      "text": "<p>Each round the Arc attacks the closest creature that is wielding metal or that cast a spell since the Arc's last turn. (Vali's mithral plate and Sun Blade; Orek, mid-Bladesong.)</p>"
+     }
+    ]
+   },
+   "notes": "<p>A jagged eddy of raw lightning torn loose from a cracked capacitor jar. Its lightning inside a Static Dust Cloud detonates the cloud.</p>",
+   "token": "A loose capacitor arc: a jagged, crackling knot of raw electric-blue lightning shaped like a lunging hound, trailing broken glass and sparks."
+  },
+  "voltaic-colossus": {
+   "base": "stone-golem",
+   "name": "The Voltaic Colossus",
+   "set": {
+    "size": "Huge",
+    "squares": 3,
+    "immune": [
+     "Lightning",
+     "Poison",
+     "Psychic"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The Colossus makes two attacks, using Arc-Slam or Force Bolt in any combination.</p>"
+     },
+     {
+      "name": "Force Bolt",
+      "text": "<p><em>Ranged Attack Roll:</em> +10, range 120 ft. <em>Hit:</em> 22 (4d10) Force damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 10,
+         "kind": "ranged",
+         "spell": false,
+         "range": [
+          120,
+          null
+         ]
+        },
+        "damage": [
+         {
+          "n": 4,
+          "d": 10,
+          "b": 0,
+          "type": "force",
+          "f": "4d10",
+          "types": [
+           "force"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Arc-Slam",
+      "text": "<p><em>Melee Attack Roll:</em> +10, reach 10 ft. <em>Hit:</em> 19 (3d8 + 6) Bludgeoning damage plus 7 (2d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 10,
+         "kind": "melee",
+         "spell": false,
+         "reach": 10
+        },
+        "damage": [
+         {
+          "n": 3,
+          "d": 8,
+          "b": 6,
+          "type": "bludgeoning",
+          "types": [
+           "bludgeoning"
+          ],
+          "f": "3d8 + 6"
+         },
+         {
+          "n": 2,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "2d6"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "bonus": [],
+    "traits": [
+     {
+      "name": "Immutable Form",
+      "text": "<p>The stone golem can't shape-shift.</p>"
+     },
+     {
+      "name": "Magic Resistance",
+      "text": "<p>The stone golem has Advantage on saving throws against spells and other magical effects.</p>"
+     },
+     {
+      "name": "Lightning Absorption",
+      "text": "<p>Whenever the Colossus is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to half the lightning damage dealt. (Hale's Chain Lightning heals it.)</p>"
+     },
+     {
+      "name": "Kite-Fed",
+      "text": "<p>While at least two Master Kites are anchored, Arc-Slam deals the extra 2d6 lightning damage. When the first kite is cut, the lightning stops.</p>"
+     },
+     {
+      "name": "Core Blowout (Phase 2)",
+      "text": "<p>When the second kite is cut, the iron plates blow off: each creature within 15 feet makes a DC 15 Dexterity saving throw, taking 14 (4d6) slashing damage on a failure or half as much on a success. The Colossus's AC drops to 15, it is no longer bare metal, and its Arc-Slam pushes the target up to 15 feet.</p>"
+     }
+    ]
+   },
+   "notes": "<p>Phase 1: AC 18, bare electrified iron (Orek's metal hazard). Cut two of the three Master Kites for Phase 2: AC 15, a glowing Stormcaller core, and the Batos Tuning Chisels strip its resistances.</p>",
+   "token": "The Voltaic Colossus: a towering fifteen-foot industrial colossus of black volcanic stone bolted in sparking cold-iron plates, glowing turquoise Stormcaller crystal pulsing violently behind the seams of its chest."
+  },
+  "overseer-corvus-hale": {
+   "base": "archmage",
+   "name": "Overseer Corvus Hale",
+   "set": {
+    "hp": {
+     "max": 135,
+     "formula": "cornered artificer"
+    },
+    "ac": 17,
+    "spells": [
+     "Misty Step",
+     "Counterspell",
+     "Shield",
+     "Detect Magic",
+     "Light",
+     "Mage Armor",
+     "Mage Hand",
+     "Prestidigitation",
+     "Fly",
+     "Lightning Bolt",
+     "Chain Lightning",
+     "Wall of Force"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The archmage makes four Arcane Burst attacks.</p>"
+     },
+     {
+      "name": "Arcane Burst",
+      "text": "<p><em>Melee or Ranged Attack Roll:</em> +9, reach 5 ft. or range 150 ft. <em>Hit:</em> 27 (4d10 + 5) Force damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 9,
+         "kind": "melee",
+         "spell": false,
+         "reach": 5,
+         "range": [
+          150,
+          null
+         ]
+        },
+        "damage": [
+         {
+          "n": 4,
+          "d": 10,
+          "b": 5,
+          "type": "force",
+          "types": [
+           "force"
+          ],
+          "f": "4d10 + 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Spellcasting",
+      "text": "<p>Hale casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 17):</p><p><strong>At Will:</strong> <em>Detect Magic</em>, <em>Light</em>, <em>Mage Armor</em> (included in AC), <em>Mage Hand</em>, <em>Prestidigitation</em></p><p><strong>2/Day Each:</strong> <em>Fly</em>, <em>Lightning Bolt</em> (level 7 version)</p><p><strong>1/Day Each:</strong> <em>Chain Lightning</em>, <em>Wall of Force</em></p>"
+     }
+    ],
+    "traits": [
+     {
+      "name": "Magic Resistance",
+      "text": "<p>The archmage has Advantage on saving throws against spells and other magical effects.</p>"
+     },
+     {
+      "name": "Control Gantry",
+      "text": "<p>Hale starts 15 feet up in the armoured gantry behind the cannon's breech: three-quarters cover against attacks from the deck until someone climbs, flies, or smashes the timber railing. The brass throttle-box beside him has AC 15 and 30 HP; destroying it kills the cannon's firing lock.</p>"
+     }
+    ]
+   },
+   "notes": "<p>Fights from the gantry and won't come down willingly. Protective Magic gives him Counterspell and Shield; Misty Step is his exit. His Lightning Bolt and Chain Lightning <b>heal</b> the Colossus if it's caught in them.</p>",
+   "token": "Overseer Corvus Hale: a manic, soot-streaked human artificer in an insulated navy wool coat and brass-rimmed goggles reflecting stark electric-blue lightning, eyes wide with desperate triumph."
+  },
+  "storm-skimmer": {
+   "base": "gargoyle",
+   "name": "Storm-Skimmer",
+   "set": {
+    "resist": [
+     "Lightning",
+     "Thunder"
+    ],
+    "actions": [
+     {
+      "name": "Multiattack",
+      "text": "<p>The Skimmer makes two Spark-Claw attacks.</p>"
+     },
+     {
+      "name": "Spark-Claw",
+      "text": "<p><em>Melee Attack Roll:</em> +4, reach 5 ft. <em>Hit:</em> 7 (2d4 + 2) Slashing damage plus 3 (1d6) Lightning damage.</p>",
+      "auto": [
+       {
+        "type": "attack",
+        "name": "",
+        "time": "action",
+        "attack": {
+         "bonus": 4,
+         "kind": "melee",
+         "spell": false
+        },
+        "damage": [
+         {
+          "n": 2,
+          "d": 4,
+          "b": 2,
+          "type": "slashing",
+          "types": [
+           "slashing"
+          ],
+          "f": "2d4 + 2"
+         },
+         {
+          "n": 1,
+          "d": 6,
+          "b": 0,
+          "type": "lightning",
+          "types": [
+           "lightning"
+          ],
+          "f": "1d6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "notes": "<p>Fast harassers guarding the kite winches. They go for whoever is working a winch.</p>",
+   "token": "A Storm-Skimmer: a jagged, winged shard of floating volcanic quartz wreathed in crackling blue wind-arcs like an angry lightning-bird."
+  }
+ },
+ "encounters": [
+  {
+   "key": "storm-cage",
+   "name": "Breaching the Storm-Cage",
+   "section": "s2",
+   "scene": "map-the-storm-cage-perimeter",
+   "xp": 10100,
+   "difficulty": "Moderate",
+   "anchor": "#e1",
+   "groups": [
+    {
+     "label": "At the cage",
+     "foes": [
+      {
+       "actor": "voltaic-enforcer",
+       "count": 1,
+       "name": "Voltaic Enforcer"
+      },
+      {
+       "actor": "tether-wisp",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "label": "Behind the anchor-blocks",
+     "foes": [
+      {
+       "actor": "consortium-warden",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "label": "Wildcards on the north flank",
+     "foes": [
+      {
+       "actor": "batos-acolyte",
+       "count": 2,
+       "disposition": "neutral"
+      }
+     ]
+    },
+    {
+     "label": "On the mast (rescue them)",
+     "foes": [
+      {
+       "actor": "rigger",
+       "count": 1,
+       "name": "Milo",
+       "disposition": "friendly"
+      },
+      {
+       "actor": "rigger",
+       "count": 1,
+       "name": "Sera",
+       "disposition": "friendly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "checkpoint-ambush",
+   "name": "Checkpoint Ambush",
+   "section": "s3",
+   "scene": "map-the-terrace-checkpoint",
+   "xp": 5700,
+   "difficulty": "Under Low (optional)",
+   "anchor": "#e2",
+   "groups": [
+    {
+     "label": "The patrol",
+     "foes": [
+      {
+       "actor": "patrol-leader",
+       "count": 1,
+       "name": "Patrol Leader"
+      },
+      {
+       "actor": "shock-trooper",
+       "count": 3
+      },
+      {
+       "actor": "loose-arc",
+       "count": 1,
+       "name": "Loose Arc-Hound"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "silk-barn",
+   "name": "Fire in the Silk Barn",
+   "section": "s4",
+   "scene": "map-the-silk-drying-barn",
+   "xp": 10900,
+   "difficulty": "Moderate",
+   "anchor": "#e3",
+   "groups": [
+    {
+     "label": "North catwalk: the monks",
+     "foes": [
+      {
+       "actor": "brother-korr",
+       "count": 1,
+       "name": "Brother Korr"
+      },
+      {
+       "actor": "gale-zealot",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "label": "South catwalk: the mercenaries",
+     "foes": [
+      {
+       "actor": "sergeant-orla-voss",
+       "count": 1,
+       "name": "Sergeant Orla Voss"
+      },
+      {
+       "actor": "consortium-heavy-warden",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "label": "Centre aisle: the loose arc",
+     "foes": [
+      {
+       "actor": "loose-arc",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "summit",
+   "name": "The Discharge Cannon",
+   "section": "s5",
+   "scene": "map-the-switch-tower-summit",
+   "xp": 15200,
+   "difficulty": "Above High (boss)",
+   "anchor": "#e4",
+   "groups": [
+    {
+     "label": "Out of the trapdoor pit",
+     "foes": [
+      {
+       "actor": "voltaic-colossus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "label": "Up on the gantry",
+     "foes": [
+      {
+       "actor": "overseer-corvus-hale",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "label": "Off the kite-cables",
+     "foes": [
+      {
+       "actor": "storm-skimmer",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "items": {
+  "Overcharged Brine-Capacitor": {
+   "qty": 2,
+   "auto": {
+    "save": {
+     "abil": [
+      "dex"
+     ],
+     "dc": 15
+    },
+    "onSave": "half",
+    "damage": [
+     {
+      "n": 5,
+      "d": 6,
+      "type": "lightning"
+     }
+    ],
+    "area": {
+     "shape": "sphere",
+     "size": 15
+    },
+    "note": "Hurl up to 40 ft. Constructs and creatures in heavy metal armour save with disadvantage. Side effect: your hair stands on end and your buckles spark for 10 minutes (disadvantage on Stealth in dim light)."
+   }
+  },
+  "Stabilized Storm-Shard Core": {
+   "charges": 1
+  },
+  "Batos Tuning Chisels": {
+   "charges": 1
+  }
+ },
+ "sceneOverrides": {
+  "art-arrival-at-red-silk-ridge": {
+   "music": "m-combat-loop-breaching-the-storm-cage"
+  },
+  "map-the-terrace-checkpoint": {
+   "combatMusic": "m-combat-loop-breaching-the-storm-cage"
+  },
+  "art-the-switch-tower-summit": {
+   "music": "m-cue-the-quiet-breath"
+  }
+ }
+}

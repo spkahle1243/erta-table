@@ -1,5 +1,13 @@
 [
  {
+  "id": "ironclad-case-03-storm-cage",
+  "title": "The Storm-Cage of Red-Silk Ridge",
+  "eyebrow": "Ironclad Inquiries · Case 3 · One-shot",
+  "series": "ironclad",
+  "built": "2026-12-10",
+  "file": "ironclad-case-03-storm-cage.json"
+ },
+ {
   "id": "ironclad-case-03-stormglass",
   "title": "Stormglass",
   "eyebrow": "Ironclad Inquiries · Case 3 · One-shot",
